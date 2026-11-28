@@ -1,0 +1,83 @@
+		<script src="form_contacto_materiales.js"></script>
+		<script src="scroll-animacion.js"></script>
+		<header class="header2" id="header12" data-animation="top-opacity" data-animation-group="1">
+			<h1 class="h12" data-animation="top" data-animation-group="1">Donations</h1>
+		</header>
+
+		<main class="main2">
+			<section class="section7">
+				<p class="p1" id="p10">The Pilgrimage of Our Lady of Christendom is financed thanks to the altruistic donations made by many of the faithful. Any contribution, no matter how small, can help us to carry this meeting forward.</p>
+				<h2 class="h21">Donación puntual</h2>
+				<h4 class="h46">Bizum:</h4>
+				<ol class="ol1">
+					<li class="li6">Log in to Bizum with your banking credentials.</li>
+					<li class="li6">In the “Donations” section, enter the following code: <b class="b6">05269</b></li>
+				</ol>
+				<h4 class="h46">Transferencia:</h4>
+				<p class="p13">
+					<b class="b8">Account Holder</b> : NUESTRA SEÑORA DE LA CRISTIANDAD ESPAÑA<br> <b class="b8">IBAN</b> : ES2100730100530506229065<br> <b class="b8">Bank</b> : OpenBank<br> <b class="b8">Swift / BIC</b> : OPENESMM<br> <b class="b8">Reference</b> : DONATION and name (optional)
+				</p>
+				<h4 class="h46">Cualquier otro método de pago online:</h4>
+				<form action="/donate" method="post">
+					<input type="submit" value="Donate" class="input8">
+				</form>
+				<h2 class="h21">Donación recurrente</h2>
+				<form class="form1" action="/donate_sub" method="POST">
+					<p class="p1">Choose the amount you wish to donate. Your card will be charged monthly. You can modify or cancel your subscription at any time via <a class="a5" href="https://billing.stripe.com/p/login/test_7sY6oG5gb76s0pv38Ie7m00">this link</a>.</p>
+					<label class="label9">€5 per month
+						<input type="radio" name="price" value="price_1UIAVNCNOpaMFlfClH2H7yDW" class="input4">
+						
+					</label>
+					<!--estos price son del sandbox, no les hagas caso-->
+					<label class="label9">€10 per month
+						<input type="radio" name="price" value="price_1UIAVcCNOpaMFlfCEJBXf5Nm" class="input4">
+					</label>
+					<label class="label9">€15 per month
+						<input type="radio" name="price" value="price_1UIAVjCNOpaMFlfCQSfl4hIu" class="input4">
+					</label>
+					<label class="label9">€20 per month
+						<input type="radio" name="price" value="price_1UIAVtCNOpaMFlfC4XbWQNce" class="input4">
+					</label>
+					<label class="label9">€30 per month
+						<input type="radio" name="price" value="price_1UIAW2CNOpaMFlfCVPGV87Wp" class="input4">
+					</label>
+					<label class="label9">€50 per month
+						<input type="radio" name="price" value="price_1UIAW8CNOpaMFlfCKONEzJvi" class="input4">
+					</label>
+					<label class="label9">€100 per month
+						<input type="radio" name="price" value="price_1UIAWFCNOpaMFlfCxp2lOYd1" class="input4">
+					</label>
+					<input type="submit" class="input8" value="Donate and subscribe">
+				</form>
+			</section>
+
+			<section class="section7">
+				<div class="div17">
+					<h2 class="h24" data-animation="top" data-animation-group="2">Material donation</h2>
+				</div>
+				<p class="p13">To contribute materially with food, logistic or liturgical material, flowers, lending sound equipment, vehicles for the transportation of pilgrims or backpacks, or any contribution that you think can help us (take a look at the list of needs <a href="/en/como-ayudar.html" class="a5">here</a>). Please contact us through the following form or by email: <a class="a5" href="mailto:informacion@nscristiandad.es">informacion@nscristiandad.es</a>.</p>.
+				<form class="form3" action="contact_materiales" method="post" data-form="contacto_materiales">
+					<label class="label7">
+						<span>Name: <b class="b7">*</b></span>
+						<input required name="nombre" type="text" class="input9">
+					</label>
+					<label class="label7">
+						Phone:
+						<input name="telefono" type="text" class="input9">
+					</label>
+					<label class="label7">
+						<span>Email: <b class="b7">*</b></span>
+						<input required name="email" type="email" class="input9">
+					</label>
+					<label class="label7">
+						<span>What can you donate or lend?<b class="b7">*</b></span>
+						<textarea required name="mensaje" rows="4" class="textarea2"></textarea>
+					</label>
+					<label>
+						<input type="checkbox" required>
+						<span>I have read and ACCEPT the <a class="a5" href="/en/politica-de-privacidad">Privacy Policy</a> of the Association Nuestra Señora de la Cristiandad - España.</span>
+					</label>
+					<input type="submit" value="Send" class="input10" id="input15">
+				</form>
+			</section>
+		</main>
