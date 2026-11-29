@@ -89,6 +89,7 @@ export async function onRequestPost({ request, env }) {
 
 		switch (tipo) {
 			case "retiros":
+				console.log("pagó el de retiros")
 				await env.DB
 					.prepare("UPDATE inscritos_retiros SET inscrito = 1 WHERE id = ?1")
 					.bind(inscritoId)
@@ -102,6 +103,7 @@ export async function onRequestPost({ request, env }) {
 				break;
 
 			case "musicasacra":
+				console.log("pagó el de música sacra")
 				await env.DB
 					.prepare("UPDATE inscritos_musicasacra SET inscrito = 1 WHERE id = ?1")
 					.bind(inscritoId)

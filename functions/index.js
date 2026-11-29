@@ -20777,6 +20777,7 @@ async function onRequestPost8({ request, env }) {
     });
     switch (tipo) {
       case "retiros":
+        console.log("pag\xF3 el de retiros");
         await env.DB.prepare("UPDATE inscritos_retiros SET inscrito = 1 WHERE id = ?1").bind(inscritoId).run();
         await correoAutomatico(
           aws,
@@ -20786,6 +20787,7 @@ async function onRequestPost8({ request, env }) {
         );
         break;
       case "musicasacra":
+        console.log("pag\xF3 el de m\xFAsica sacra");
         await env.DB.prepare("UPDATE inscritos_musicasacra SET inscrito = 1 WHERE id = ?1").bind(inscritoId).run();
         await correoAutomatico(
           aws,
@@ -20820,7 +20822,7 @@ async function onRequestPost8({ request, env }) {
 }
 __name(onRequestPost8, "onRequestPost");
 
-// ../.wrangler/tmp/pages-KHunS5/functionsRoutes-0.3067507589557896.mjs
+// ../.wrangler/tmp/pages-h0ByJf/functionsRoutes-0.05995637792164488.mjs
 var routes = [
   {
     routePath: "/boletin_sub",
