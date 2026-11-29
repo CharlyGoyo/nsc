@@ -1,25 +1,24 @@
+import Stripe from "stripe";
 import { AwsClient } from "aws4fetch";
 
-const encoder = new TextEncoder();
-
-const enviarSes = async (aws, to, subject, text) => {
+const enviarSes = async (aws, from, to, subject, text) => {
 	await aws.fetch(`https://email.${aws.region}.amazonaws.com/v2/email/outbound-emails`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({
-			FromEmailAddress: `${env.RETIROS_SENDER_MAIL}`,
+			FromEmailAddress: from,
 			Destination: { ToAddresses: [to] },
 			Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
 		}),
 	});
 };
 
-const correoAutomatico = async (aws, tipo, d) => {
-	console.log("EYYYYYYYYYYY");
+const correoAutomatico = async (aws, from, tipo, d) => {
 	switch (tipo) {
 		case "retiros":
 			await enviarSes(
 				aws,
+				from,
 				d.correo,
 				"Inscripción recibida - Retiro de Adviento NSC-España",
 				`Estimado/a ${d.nombre}:
@@ -44,6 +43,7 @@ Asoc. Nuestra Señora de la Cristiandad - España`
 		case "musicasacra":
 			await enviarSes(
 				aws,
+				from,
 				d.correo,
 				"Inscripción recibida - Música Sacra NSC-España",
 				`Estimado/a ${d.nombre}:
@@ -59,28 +59,17 @@ Asoc. Nuestra Señora de la Cristiandad - España`
 };
 
 export async function onRequestPost({ request, env }) {
-	const rawBody = await request.text();
-	const sigHeader = request.headers.get("stripe-signature");
-	const parts = Object.fromEntries(sigHeader.split(",").map((kv) => kv.split("=")));
+	const stripe = new Stripe(env.STRIPE_SECRET_KEY);
+	let evento;
 
-	const key = await crypto.subtle.importKey(
-		"raw",
-		encoder.encode(env.STRIPE_WEBHOOK_SECRET),
-		{ name: "HMAC", hash: "SHA-256" },
-		false,
-		["sign"]
-	);
-	const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(`${parts.t}.${rawBody}`));
-	const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-
-	if (expected !== parts.v1) {
-		return new Response("Firma inválida", { status: 400 });
-	}
-
-	const evento = JSON.parse(rawBody);
-	const session = evento.data?.object;
-	if (!session?.metadata) {
-		return new Response(JSON.stringify({ received: true }), { status: 200 });
+	try {
+		evento = await stripe.webhooks.constructEventAsync(
+			await request.text(),
+			request.headers.get("stripe-signature"),
+			env.STRIPE_WEBHOOK_SECRET
+		);
+	} catch (err) {
+		return new Response(`Webhook Error: ${err.message}`, { status: 400 });
 	}
 
 	const inscritoId = Number(session.metadata.inscrito_id);
@@ -106,6 +95,7 @@ export async function onRequestPost({ request, env }) {
 					.run();
 				await correoAutomatico(
 					aws,
+					env.RETIROS_SENDER_MAIL,
 					tipo,
 					await env.DB.prepare("SELECT * FROM inscritos_retiros WHERE id = ?1").bind(inscritoId).first()
 				);
@@ -118,6 +108,7 @@ export async function onRequestPost({ request, env }) {
 					.run();
 				await correoAutomatico(
 					aws,
+					env.RETIROS_SENDER_MAIL,
 					tipo,
 					await env.DB.prepare("SELECT * FROM inscritos_musicasacra WHERE id = ?1").bind(inscritoId).first()
 				);

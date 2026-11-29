@@ -2,7 +2,7 @@
 
 shopt -s extglob
 c=false
-[ -z "$HTML_EDITABLES" ] && source utils/scripts/env.sh ""
+source utils/scripts/env.sh ""
 f=$HTML_EDITABLES
 e=false
 i=class
@@ -52,7 +52,7 @@ Devuelve todos los elementos de ese tipo que no tienen clase ni id.
 	esac
 done
 
-f="$f $a"
+f=$f
 
 shift $((OPTIND - 1))
 [ "$#" -gt 1 ] && masdeuno=true || masdeuno=false

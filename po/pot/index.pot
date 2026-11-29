@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 05:12+0200\n"
+"POT-Creation-Date: 2026-11-29 01:08+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -217,45 +217,49 @@ msgstr ""
 msgid "Anónimo."
 msgstr ""
 
-#: pages/index.html%2Bmain.section.h2:129-5
+#: pages/index.html%2Bmain.article:125-5
+msgid "Suscríbete al boletín"
+msgstr ""
+
+#: pages/index.html%2Bmain.section.h2:130-5
 msgid "Recursos"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.h3:134-6
+#: pages/index.html%2Bmain.section.div.h3:135-6
 msgid "Espiritualidad"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.p:135-6
+#: pages/index.html%2Bmain.section.div.p:136-6
 msgid "Novenas, oraciones, artículos de interés."
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div:135-61
+#: pages/index.html%2Bmain.section.div:136-61
 msgctxt "pages/index.html+section9.div:2-1"
 msgid "Acceder"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.h3:140-6
+#: pages/index.html%2Bmain.section.div.h3:141-6
 msgid "La Santa Misa"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.p:141-6
+#: pages/index.html%2Bmain.section.div.p:142-6
 msgid "Aprende más sobre la Santa Misa según el <i>Usus Antiquior</i> ."
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div:141-84
+#: pages/index.html%2Bmain.section.div:142-84
 msgid "Próximamente"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.h3:146-6
+#: pages/index.html%2Bmain.section.div.h3:147-6
 msgid "Formación"
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div.p:147-6
+#: pages/index.html%2Bmain.section.div.p:148-6
 msgid "Artículos sobre diversos temas para formarte en la fe."
 msgstr ""
 
-#: pages/index.html%2Bmain.section.div:147-74
+#: pages/index.html%2Bmain.section.div:148-74
 msgctxt "pages/index.html+section9.div:2-1"
-"pages/index.html+main.section.div:147-74"
+"pages/index.html+main.section.div:148-74"
 msgid "Acceder"
 msgstr ""

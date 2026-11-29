@@ -1,0 +1,12 @@
+{
+    "ContactListName": "nsc",
+    "Description": "contactos de nsc",
+    "Topics": [
+		{
+			"TopicName": "Boletin",
+			"DisplayName": "Boletin Laudate",
+			"Description": "Boletin mensual «Laudate» de Nuestra Señora de la Cristiandad - España",
+			"DefaultSubscriptionStatus": "OPT_IN"
+		}
+	]
+}
