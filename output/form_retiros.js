@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 
 		const data = await res.json().catch(() => ({}));
-		if (res.ok && data.url && !data.url.startsWith(window.location.origin)) {
+		if (res.ok && data.url) {
 			window.location.href = data.url;
 			return;
 		}

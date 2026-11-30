@@ -6,6 +6,7 @@ const CORO = new Set(["si", "no"]);
 export async function onRequestPost({ request, env }) {
 	const url = new URL(request.url).origin;
 	const formData = await request.formData().catch(() => null);
+	console.log("uh, llegó un formulario de musicasacra. Vamos a validarlo.");
 	if (!formData) {
 		return new Response(JSON.stringify({ error: "Los datos introducidos son inválidos." }), { status: 400 });
 	}
@@ -46,11 +47,13 @@ export async function onRequestPost({ request, env }) {
 	}
 
 	try {
+		console.log("muy bien, el formulario es válido, vamos a introducir al colega en la base de datos...");
 		const db_res = await env.DB
 			.prepare("INSERT INTO inscritos_musicasacra (nombre, apellidos, correo, telefono, edad, sexo, nivel, voz, coro, intolerancia) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)")
 			.bind(nombre, apellidos, correo, telefono, edad, sexo, nivel, voz, coro, intolerancia)
 			.run();
 
+		console.log("creando checkout session...");
 		const unitAmount = Math.round(8500 + donacion * 100);
 		const inscritoId = db_res.meta.last_row_id;
 		const expiresAt = Math.floor(Date.now() / 1000) + 3600; 
@@ -78,12 +81,11 @@ export async function onRequestPost({ request, env }) {
 			body: params
 		});
 
-		console.log(stripe_res);
 		const session = await stripe_res.json();
 		if (!stripe_res.ok || !session.url) {
-			throw new Error();
+			console.log(`HAS PELAO: ${session.error.message}`);
+			throw new Error(session.error);
 		}
-		console.log(session);
 
 		return Response.json({ url: session.url });
 	} catch (err) {

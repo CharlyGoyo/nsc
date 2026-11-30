@@ -300,15 +300,18 @@ async function onRequestPost({ request, env }) {
   const formData = await request.formData();
   const nombre = String(formData.get("nombre") ?? "").trim();
   const correo = String(formData.get("email") ?? "").trim().toLowerCase();
+  console.log("va el ses?");
   const aws = new AwsClient({
     accessKeyId: env.AWS_ACCESS_KEY_ID,
     secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
     region: env.AWS_REGION,
     service: "ses"
   });
+  console.log("va el ses");
   const base = `https://email.${env.AWS_REGION}.amazonaws.com/v2/email`;
-  const res = await aws.fetch(
-    `https://email.${env.AWS_REGION}.amazonaws.com/v2/email/contact-lists/nsc/contacts`,
+  console.log("creando contacto...");
+  let res = await aws.fetch(
+    `${base}/contact-lists/nsc/contacts`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -324,11 +327,10 @@ async function onRequestPost({ request, env }) {
       })
     }
   );
-  console.log(res);
-  const err = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.headers.get("x-amzn-errortype")?.startsWith("AlreadyExistsException")) {
-      await aws.fetch(`${base}/contact-lists/nsc/contacts/${encodeURIComponent(correo)}`, {
+      console.log("el contacto ya existe, actualizando su estado...");
+      res = await aws.fetch(`${base}/contact-lists/nsc/contacts/${encodeURIComponent(correo)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -342,11 +344,17 @@ async function onRequestPost({ request, env }) {
           AttributesData: JSON.stringify({ correo, nombre })
         })
       });
+      if (!res.ok) {
+        console.log(`HAS PELAO: ${res.headers.get("x-amazon-errortype")}`);
+        return new Response(JSON.stringify({ success: false, error: res.headers.get("x-amzn-errortype") }), { status: res.status });
+      }
     } else {
-      return new Response(JSON.stringify({ error: "Se ha producido un error." }), { status: 500 });
+      console.log(`HAS PELAO: ${res.headers.get("x-amazon-errortype")}`);
+      return new Response(JSON.stringify({ success: false, error: res.headers.get("x-amzn-errortype") }), { status: res.status });
     }
   }
-  await aws.fetch(`${base}/outbound-emails`, {
+  console.log("enviando correo de bienvenida...");
+  res = await aws.fetch(`${base}/outbound-emails`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -364,6 +372,11 @@ async function onRequestPost({ request, env }) {
       }
     })
   });
+  if (!res.ok) {
+    console.log(`HAS PELAO: ${res.headers.get("x-amazon-errortype")}`);
+    return new Response(JSON.stringify({ success: false, error: res.headers.get("x-amzn-errortype") }), { status: res.status });
+  }
+  console.log("todo bien mi jefe");
   return new Response(JSON.stringify({ success: true }), { status: 200 });
 }
 __name(onRequestPost, "onRequestPost");
@@ -498,7 +511,7 @@ async function onRequestPost4({ request, env }) {
     locale: "auto",
     "adaptive_pricing[enabled]": true,
     "line_items[0][quantity]": 1,
-    "line_items[0][price]": "price_1UYWTICNOpaMFlfC2vwyXCuc"
+    "line_items[0][price]": "price_1UhWOQKxW3EJJngYAYn4ylrL"
   });
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -507,8 +520,11 @@ async function onRequestPost4({ request, env }) {
     },
     body: params
   });
-  const session2 = await res.json();
-  return Response.redirect(session2.url, 303);
+  const session = await res.json();
+  if (!res.ok || !session.url) {
+    return new Response(JSON.stringify({ error: session.error?.message || "Error al crear la sesi\xF3n de Stripe" }), { status: 500 });
+  }
+  return Response.redirect(session.url, 303);
 }
 __name(onRequestPost4, "onRequestPost");
 
@@ -521,9 +537,13 @@ async function onRequestPost5({ request, env }) {
     success_url: `${url}/donaciones?success=true`,
     cancel_url: `${url}/donaciones?success=false`,
     locale: "auto",
-    "adaptive_pricing[enabled]": true,
-    "line_items[0][quantity]": 1,
-    "line_items[0][price]": formData.get("price")
+    "adaptive_pricing[enabled]": "true",
+    "line_items[0][quantity]": "1",
+    "line_items[0][price_data][currency]": "eur",
+    "line_items[0][price_data][unit_amount]": String(Math.round(Number(formData.get("price")) * 100)),
+    "line_items[0][price_data][recurring][interval]": "month",
+    "line_items[0][price_data][product_data][name]": "Donaci\xF3n",
+    "line_items[0][price_data][product_data][description]": "Ayuda a Nuestra Se\xF1ora de la Cristiandad - Espa\xF1a con una donaci\xF3n mensual."
   });
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -532,9 +552,11 @@ async function onRequestPost5({ request, env }) {
     },
     body: params
   });
-  const session2 = await res.json();
-  console.log(session2);
-  return Response.redirect(session2.url, 303);
+  const session = await res.json();
+  if (!res.ok || !session.url) {
+    return new Response(JSON.stringify({ error: session.error?.message || "Error al crear la sesi\xF3n de Stripe" }), { status: 500 });
+  }
+  return Response.redirect(session.url, 303);
 }
 __name(onRequestPost5, "onRequestPost");
 
@@ -546,6 +568,7 @@ var CORO = /* @__PURE__ */ new Set(["si", "no"]);
 async function onRequestPost6({ request, env }) {
   const url = new URL(request.url).origin;
   const formData = await request.formData().catch(() => null);
+  console.log("uh, lleg\xF3 un formulario de musicasacra. Vamos a validarlo.");
   if (!formData) {
     return new Response(JSON.stringify({ error: "Los datos introducidos son inv\xE1lidos." }), { status: 400 });
   }
@@ -583,7 +606,9 @@ async function onRequestPost6({ request, env }) {
     return new Response(JSON.stringify({ error: "Selecciona opciones v\xE1lidas en el formulario." }), { status: 400 });
   }
   try {
+    console.log("muy bien, el formulario es v\xE1lido, vamos a introducir al colega en la base de datos...");
     const db_res = await env.DB.prepare("INSERT INTO inscritos_musicasacra (nombre, apellidos, correo, telefono, edad, sexo, nivel, voz, coro, intolerancia) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)").bind(nombre, apellidos, correo, telefono, edad, sexo, nivel, voz, coro, intolerancia).run();
+    console.log("creando checkout session...");
     const unitAmount = Math.round(8500 + donacion * 100);
     const inscritoId = db_res.meta.last_row_id;
     const expiresAt = Math.floor(Date.now() / 1e3) + 3600;
@@ -608,13 +633,12 @@ async function onRequestPost6({ request, env }) {
       },
       body: params
     });
-    console.log(stripe_res);
-    const session2 = await stripe_res.json();
-    if (!stripe_res.ok || !session2.url) {
-      throw new Error();
+    const session = await stripe_res.json();
+    if (!stripe_res.ok || !session.url) {
+      console.log(`HAS PELAO: ${session.error.message}`);
+      throw new Error(session.error);
     }
-    console.log(session2);
-    return Response.json({ url: session2.url });
+    return Response.json({ url: session.url });
   } catch (err) {
     const msg = String(err?.message || "");
     return new Response(JSON.stringify({ error: msg }), { status: 500 });
@@ -626,6 +650,7 @@ __name(onRequestPost6, "onRequestPost");
 async function onRequestPost7({ request, env }) {
   const url = new URL(request.url).origin;
   const formData = await request.formData().catch(() => null);
+  console.log("uh, lleg\xF3 un formulario de retiros. Vamos a validarlo.");
   if (!formData) {
     return new Response(JSON.stringify({ error: "Los datos introducidos son inv\xE1lidos." }), { status: 400 });
   }
@@ -649,13 +674,15 @@ async function onRequestPost7({ request, env }) {
     return new Response(JSON.stringify({ error: "Por favor, introduce una edad v\xE1lida." }), { status: 400 });
   }
   if (!Number.isFinite(donacion) || donacion < 1) {
-    return new Response(JSON.stringify({ error: "La donaci\xF3n m\xEDnima es de 1 \u20AC." }), { status: 400 });
+    return new Response(JSON.stringify({ error: "La donaci\xF3n m\xEDnima es de 1 \u20AC. Escr\xEDbenos si quieres omitir la donaci\xF3n." }), { status: 400 });
   }
   if (formData.get("casa") !== "1" || formData.get("checkin") !== "1" || formData.get("privacidad") !== "1") {
     return new Response(JSON.stringify({ error: "Debes confirmar el pago, el check-in y la pol\xEDtica de privacidad." }), { status: 400 });
   }
   try {
+    console.log("muy bien, el formulario es v\xE1lido, vamos a introducir al colega en la base de datos...");
     const db_res = await env.DB.prepare("INSERT INTO inscritos_retiros (nombre, apellidos, correo, edad, intolerancia, donacion, habitacion) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)").bind(nombre, apellidos, correo, edad, intolerancia, donacion, habitacion).run();
+    console.log("creando checkout session...");
     const unitAmount = Math.round(donacion * 100);
     const inscritoId = db_res.meta.last_row_id;
     const expiresAt = Math.floor(Date.now() / 1e3) + 3600;
@@ -671,7 +698,8 @@ async function onRequestPost7({ request, env }) {
       "line_items[0][quantity]": 1,
       "line_items[0][price_data][currency]": "eur",
       "line_items[0][price_data][unit_amount]": String(unitAmount),
-      "line_items[0][price_data][product_data][name]": "Donaci\xF3n"
+      "line_items[0][price_data][product_data][name]": "Retiro de Adviento",
+      "line_items[0][price_data][product_data][description]": "Este importe, pensado para que el encuentro sea accesible a todos, no llega a cubrir todos los gastos. \xA1Ay\xFAdanos con una donaci\xF3n!"
     });
     const stripe_res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",
@@ -680,12 +708,12 @@ async function onRequestPost7({ request, env }) {
       },
       body: params
     });
-    const session2 = await stripe_res.json();
-    if (!stripe_res.ok || !session2.url) {
-      throw new Error();
+    const session = await stripe_res.json();
+    if (!stripe_res.ok || !session.url) {
+      console.log(`HAS PELAO: ${session.error.message}`);
+      throw new Error(session.error);
     }
-    console.log(session2);
-    return Response.json({ url: session2.url });
+    return Response.json({ url: session.url });
   } catch (err) {
     const msg = String(err?.message || "");
     return new Response(JSON.stringify({ error: msg }), { status: 500 });
@@ -20700,15 +20728,26 @@ var stripe_esm_worker_default = Stripe;
 
 // stripe_webhook.js
 var enviarSes = /* @__PURE__ */ __name(async (aws, from, to, subject, text) => {
-  await aws.fetch(`https://email.${aws.region}.amazonaws.com/v2/email/outbound-emails`, {
+  console.log(`vamos a enviar un correito a ${to} desde ${from}`);
+  let res = await aws.fetch(`https://email.${aws.region}.amazonaws.com/v2/email/outbound-emails`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       FromEmailAddress: from,
       Destination: { ToAddresses: [to] },
-      Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } }
+      Content: {
+        Simple: {
+          Subject: { Data: subject },
+          Body: { Text: { Data: text } }
+        }
+      }
     })
   });
+  if (!res.ok) {
+    let err = await res.json().catch(() => ({}));
+    console.log(`HAS PELAO: ${res.headers.get("x-amzn-errortype")}`);
+    console.log(err.message ?? err.Message ?? err);
+  }
 }, "enviarSes");
 var correoAutomatico = /* @__PURE__ */ __name(async (aws, from, tipo, d) => {
   switch (tipo) {
@@ -20754,8 +20793,9 @@ Asoc. Nuestra Se\xF1ora de la Cristiandad - Espa\xF1a`
   }
 }, "correoAutomatico");
 async function onRequestPost8({ request, env }) {
-  const stripe = new stripe_esm_worker_default(env.STRIPE_SECRET_KEY);
+  const stripe = new stripe_esm_worker_default(env.STRIPE_API_KEY);
   let evento;
+  console.log("es un buen webhook?");
   try {
     evento = await stripe.webhooks.constructEventAsync(
       await request.text(),
@@ -20763,21 +20803,26 @@ async function onRequestPost8({ request, env }) {
       env.STRIPE_WEBHOOK_SECRET
     );
   } catch (err) {
+    console.log(`no era un buen webhook: ${err.message}`);
     return new Response(`Webhook Error: ${err.message}`, { status: 400 });
   }
+  console.log("es un buen webhook");
+  const session = evento.data.object;
   const inscritoId = Number(session.metadata.inscrito_id);
   const tipo = session.metadata.tipo;
-  const confirmado = evento.type === "checkout.session.completed" && session.payment_status === "paid" || evento.type === "checkout.session.async_payment_succeeded";
-  if (confirmado) {
+  console.log("vamos a ver si nos interesa...");
+  if (evento.type === "checkout.session.completed" && session.payment_status === "paid") {
+    console.log("Nos interesa. Alguien acaba de pagar mi gente, va el ses?");
     const aws = new AwsClient({
       accessKeyId: env.AWS_ACCESS_KEY_ID,
       secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
       region: env.AWS_REGION,
       service: "ses"
     });
+    console.log("va el ses");
     switch (tipo) {
       case "retiros":
-        console.log("pag\xF3 el de retiros");
+        console.log(`Pag\xF3 el de retiros, vamos a meterlo en db (id = ${inscritoId})`);
         await env.DB.prepare("UPDATE inscritos_retiros SET inscrito = 1 WHERE id = ?1").bind(inscritoId).run();
         await correoAutomatico(
           aws,
@@ -20787,7 +20832,7 @@ async function onRequestPost8({ request, env }) {
         );
         break;
       case "musicasacra":
-        console.log("pag\xF3 el de m\xFAsica sacra");
+        console.log(`pag\xF3 el de m\xFAsica sacra, vamos a meterlo en db (id = ${inscridoId})`);
         await env.DB.prepare("UPDATE inscritos_musicasacra SET inscrito = 1 WHERE id = ?1").bind(inscritoId).run();
         await correoAutomatico(
           aws,
@@ -20799,6 +20844,7 @@ async function onRequestPost8({ request, env }) {
     }
   }
   if (evento.type === "checkout.session.expired") {
+    console.log(`Nos interesa. ${tipo}: expirou la checkout session, vamos a eliminarla`);
     switch (tipo) {
       case "retiros":
         await env.DB.prepare("DELETE FROM inscritos_retiros WHERE id = ?1 AND inscrito = 0").bind(inscritoId).run();
@@ -20808,21 +20854,11 @@ async function onRequestPost8({ request, env }) {
         break;
     }
   }
-  if (evento.type === "checkout.session.async_payment_failed") {
-    switch (tipo) {
-      case "retiros":
-        await env.DB.prepare("DELETE FROM inscritos_retiros WHERE id = ?1").bind(inscritoId).run();
-        break;
-      case "musicasacra":
-        await env.DB.prepare("DELETE FROM inscritos_musicasacra WHERE id = ?1").bind(inscritoId).run();
-        break;
-    }
-  }
   return new Response(JSON.stringify({ received: true }), { status: 200 });
 }
 __name(onRequestPost8, "onRequestPost");
 
-// ../.wrangler/tmp/pages-7jJLRd/functionsRoutes-0.9246816420281188.mjs
+// ../.wrangler/tmp/pages-zZUFF6/functionsRoutes-0.28220912345422833.mjs
 var routes = [
   {
     routePath: "/boletin_sub",

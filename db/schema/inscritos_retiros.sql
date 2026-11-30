@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS inscritos_retiros (
 	correo TEXT NOT NULL,
 	edad INTEGER NOT NULL CHECK (edad >= 0 AND edad <= 120),
 	intolerancia TEXT,
-	donacion REAL NOT NULL CHECK (donacion >= 1),
+	donacion REAL NOT NULL CHECK (donacion >= 0),
 	habitacion TEXT,
 	inscrito BOOLEAN NOT NULL DEFAULT FALSE,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP

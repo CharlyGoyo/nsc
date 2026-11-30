@@ -2,6 +2,10 @@ compatibility_date = "2026-10-07"
 name = "nscristiandad"
 main = "functions/index.js"
 
+[observability.logs]
+enabled = true
+invocation_logs = true
+
 [assets]
 binding = "ASSETS"
 directory = "output"

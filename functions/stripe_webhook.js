@@ -2,15 +2,27 @@ import Stripe from "stripe";
 import { AwsClient } from "aws4fetch";
 
 const enviarSes = async (aws, from, to, subject, text) => {
-	await aws.fetch(`https://email.${aws.region}.amazonaws.com/v2/email/outbound-emails`, {
+	console.log(`vamos a enviar un correito a ${to} desde ${from}`);
+	let res = await aws.fetch(`https://email.${aws.region}.amazonaws.com/v2/email/outbound-emails`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({
 			FromEmailAddress: from,
 			Destination: { ToAddresses: [to] },
-			Content: { Simple: { Subject: { Data: subject }, Body: { Text: { Data: text } } } },
+			Content: {
+				Simple: 
+				{ 
+					Subject: { Data: subject }, 
+					Body: { Text: { Data: text } } 
+				}
+			},
 		}),
 	});
+	if (!res.ok) {
+		let err = await res.json().catch(() => ({}));
+		console.log(`HAS PELAO: ${res.headers.get("x-amzn-errortype")}`);
+		console.log(err.message ?? err.Message ?? err);
+	}
 };
 
 const correoAutomatico = async (aws, from, tipo, d) => {
@@ -59,9 +71,10 @@ Asoc. Nuestra Señora de la Cristiandad - España`
 };
 
 export async function onRequestPost({ request, env }) {
-	const stripe = new Stripe(env.STRIPE_SECRET_KEY);
+	const stripe = new Stripe(env.STRIPE_API_KEY);
 	let evento;
 
+	console.log("es un buen webhook?");
 	try {
 		evento = await stripe.webhooks.constructEventAsync(
 			await request.text(),
@@ -69,27 +82,29 @@ export async function onRequestPost({ request, env }) {
 			env.STRIPE_WEBHOOK_SECRET
 		);
 	} catch (err) {
+		console.log(`no era un buen webhook: ${err.message}`);
 		return new Response(`Webhook Error: ${err.message}`, { status: 400 });
 	}
+	console.log("es un buen webhook");
 
+	const session = evento.data.object;
 	const inscritoId = Number(session.metadata.inscrito_id);
 	const tipo = session.metadata.tipo;
 
-	const confirmado =
-		(evento.type === "checkout.session.completed" && session.payment_status === "paid") ||
-		evento.type === "checkout.session.async_payment_succeeded";
-
-	if (confirmado) {
+	console.log("vamos a ver si nos interesa...");
+	if (evento.type === "checkout.session.completed" && session.payment_status === "paid") {
+		console.log("Nos interesa. Alguien acaba de pagar mi gente, va el ses?");
 		const aws = new AwsClient({
 			accessKeyId: env.AWS_ACCESS_KEY_ID,
 			secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
 			region: env.AWS_REGION,
 			service: "ses"
 		});
+		console.log("va el ses");
 
 		switch (tipo) {
 			case "retiros":
-				console.log("pagó el de retiros")
+				console.log(`Pagó el de retiros, vamos a meterlo en db (id = ${inscritoId})`);
 				await env.DB
 					.prepare("UPDATE inscritos_retiros SET inscrito = 1 WHERE id = ?1")
 					.bind(inscritoId)
@@ -103,7 +118,7 @@ export async function onRequestPost({ request, env }) {
 				break;
 
 			case "musicasacra":
-				console.log("pagó el de música sacra")
+				console.log(`pagó el de música sacra, vamos a meterlo en db (id = ${inscridoId})`);
 				await env.DB
 					.prepare("UPDATE inscritos_musicasacra SET inscrito = 1 WHERE id = ?1")
 					.bind(inscritoId)
@@ -119,6 +134,7 @@ export async function onRequestPost({ request, env }) {
 	}
 
 	if (evento.type === "checkout.session.expired") {
+		console.log(`Nos interesa. ${tipo}: expirou la checkout session, vamos a eliminarla`);
 		switch (tipo) {
 			case "retiros":
 				await env.DB
@@ -129,23 +145,6 @@ export async function onRequestPost({ request, env }) {
 			case "musicasacra":
 				await env.DB
 					.prepare("DELETE FROM inscritos_musicasacra WHERE id = ?1 AND inscrito = 0")
-					.bind(inscritoId)
-					.run();
-				break;
-		}
-	}
-
-	if (evento.type === "checkout.session.async_payment_failed") {
-		switch (tipo) {
-			case "retiros":
-				await env.DB
-					.prepare("DELETE FROM inscritos_retiros WHERE id = ?1")
-					.bind(inscritoId)
-					.run();
-				break;
-			case "musicasacra":
-				await env.DB
-					.prepare("DELETE FROM inscritos_musicasacra WHERE id = ?1")
 					.bind(inscritoId)
 					.run();
 				break;
