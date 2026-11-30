@@ -20822,7 +20822,7 @@ async function onRequestPost8({ request, env }) {
 }
 __name(onRequestPost8, "onRequestPost");
 
-// ../.wrangler/tmp/pages-h0ByJf/functionsRoutes-0.05995637792164488.mjs
+// ../.wrangler/tmp/pages-7jJLRd/functionsRoutes-0.9246816420281188.mjs
 var routes = [
   {
     routePath: "/boletin_sub",

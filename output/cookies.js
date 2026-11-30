@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const iframes = document.querySelectorAll("iframe[data-src]");
 
 	rechazarInp.checked = false;
-	aceptarInp.checked = false;
+	if (aceptarInp.checked) {
+		iframes.forEach((iframe) => iframe.src = iframe.dataset.src);
+	}
 
 	rechazarInp.addEventListener("change", () => {
 		if (rechazarInp.checked) {
