@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 05:12+0200\n"
+"POT-Creation-Date: 2026-12-01 17:53+0200\n"
 "PO-Revision-Date: 2026-11-21 21:35+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -94,71 +94,75 @@ msgstr ""
 "à tout moment via <a class=\"a5\" href=\"https://billing.stripe.com/p/login/"
 "test_7sY6oG5gb76s0pv38Ie7m00\">ce lien</a>."
 
-#: pages/donaciones.html%2Bmain.section.form.label:36-6
+#: pages/donaciones.html%2Bmain.section.form.label:37-6
 msgid "5€ al mes"
 msgstr "5 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:37-7
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:38-7
 msgid "price_1UIAVNCNOpaMFlfClH2H7yDW"
 msgstr "price_1UIAVNCNOpaMFlfClH2H7yDW"
 
-#: pages/donaciones.html%2Bmain.section.form.label:41-6
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:39-7
+msgid "5"
+msgstr ""
+
+#: pages/donaciones.html%2Bmain.section.form.label:42-6
 msgid "10€ al mes"
 msgstr "10 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:42-7
-msgid "price_1UIAVcCNOpaMFlfCEJBXf5Nm"
-msgstr "price_1UIAVcCNOpaMFlfCEJBXf5Nm"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:44-7
+msgid "10"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.label:44-6
+#: pages/donaciones.html%2Bmain.section.form.label:46-6
 msgid "15€ al mes"
 msgstr "15 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:45-7
-msgid "price_1UIAVjCNOpaMFlfCQSfl4hIu"
-msgstr "price_1UIAVjCNOpaMFlfCQSfl4hIu"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:48-7
+msgid "15"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.label:47-6
+#: pages/donaciones.html%2Bmain.section.form.label:50-6
 msgid "20€ al mes"
 msgstr "20 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:48-7
-msgid "price_1UIAVtCNOpaMFlfC4XbWQNce"
-msgstr "price_1UIAVtCNOpaMFlfC4XbWQNce"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:52-7
+msgid "20"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.label:50-6
+#: pages/donaciones.html%2Bmain.section.form.label:54-6
 msgid "30€ al mes"
 msgstr "30 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:51-7
-msgid "price_1UIAW2CNOpaMFlfCVPGV87Wp"
-msgstr "price_1UIAW2CNOpaMFlfCVPGV87Wp"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:56-7
+msgid "30"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.label:53-6
+#: pages/donaciones.html%2Bmain.section.form.label:58-6
 msgid "50€ al mes"
 msgstr "50 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:54-7
-msgid "price_1UIAW8CNOpaMFlfCKONEzJvi"
-msgstr "price_1UIAW8CNOpaMFlfCKONEzJvi"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:60-7
+msgid "50"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.label:56-6
+#: pages/donaciones.html%2Bmain.section.form.label:62-6
 msgid "100€ al mes"
 msgstr "100 € par mois"
 
-#: pages/donaciones.html%2Bmain.section.form.label.input[value]:57-7
-msgid "price_1UIAWFCNOpaMFlfCxp2lOYd1"
-msgstr "price_1UIAWFCNOpaMFlfCxp2lOYd1"
+#: pages/donaciones.html%2Bmain.section.form.label.input[value]:64-7
+msgid "100"
+msgstr ""
 
-#: pages/donaciones.html%2Bmain.section.form.input[value]:59-6
+#: pages/donaciones.html%2Bmain.section.form.input[value]:66-6
 msgid "Donar y suscribirse"
 msgstr "Donner et s'abonner"
 
-#: pages/donaciones.html%2Bmain.section.div.h2:65-6
+#: pages/donaciones.html%2Bmain.section.div.h2:72-6
 msgid "Donación de materiales"
 msgstr "Don de matériel"
 
-#: pages/donaciones.html%2Bmain.section.p:67-5
+#: pages/donaciones.html%2Bmain.section.p:74-5
 msgid ""
 "Para contribuir materialmente con alimentos, material logístico o litúrgico, "
 "flores, prestando equipos de sonido, vehículos para el transporte de "
@@ -178,27 +182,27 @@ msgstr ""
 "href=\"mailto:informacion@nscristiandad.es\">informacion@nscristiandad.es</"
 "a>."
 
-#: pages/donaciones.html%2Bmain.section:67-498
+#: pages/donaciones.html%2Bmain.section:74-498
 msgid "."
 msgstr "."
 
-#: pages/donaciones.html%2Bmain.section.form.label:69-6
+#: pages/donaciones.html%2Bmain.section.form.label:76-6
 msgid "Nombre: <b class=\"b7\">*</b>"
 msgstr "Nom : <b class=\"b7\">*</b>"
 
-#: pages/donaciones.html%2Bmain.section.form.label:73-6
+#: pages/donaciones.html%2Bmain.section.form.label:80-6
 msgid "Teléfono:"
 msgstr "Téléphone :"
 
-#: pages/donaciones.html%2Bmain.section.form.label:77-6
+#: pages/donaciones.html%2Bmain.section.form.label:84-6
 msgid "Email: <b class=\"b7\">*</b>"
 msgstr "E-mail : <b class=\"b7\">*</b>"
 
-#: pages/donaciones.html%2Bmain.section.form.label:81-6
+#: pages/donaciones.html%2Bmain.section.form.label:88-6
 msgid "¿Qué puede donar o prestar?<b class=\"b7\">*</b>"
 msgstr "Que pouvez-vous donner ou prêter ? <b class=\"b7\">*</b>"
 
-#: pages/donaciones.html%2Bmain.section.form.label:85-6
+#: pages/donaciones.html%2Bmain.section.form.label:92-6
 msgid ""
 "El interesado conoce y ACEPTA la <a class=\"a5\" href=\"/politica-de-"
 "privacidad\">Política de Privacidad</a> de la Asociación Nuestra Señora de "
@@ -208,9 +212,27 @@ msgstr ""
 "privacidad\">Politique de Confidentialité</a> de l'Association Nuestra "
 "Señora de la Cristiandad - España."
 
-#: pages/donaciones.html%2Bmain.section.form.input[value]:89-6
+#: pages/donaciones.html%2Bmain.section.form.input[value]:96-6
 msgid "Enviar"
 msgstr "Envoyer"
+
+#~ msgid "price_1UIAVcCNOpaMFlfCEJBXf5Nm"
+#~ msgstr "price_1UIAVcCNOpaMFlfCEJBXf5Nm"
+
+#~ msgid "price_1UIAVjCNOpaMFlfCQSfl4hIu"
+#~ msgstr "price_1UIAVjCNOpaMFlfCQSfl4hIu"
+
+#~ msgid "price_1UIAVtCNOpaMFlfC4XbWQNce"
+#~ msgstr "price_1UIAVtCNOpaMFlfC4XbWQNce"
+
+#~ msgid "price_1UIAW2CNOpaMFlfCVPGV87Wp"
+#~ msgstr "price_1UIAW2CNOpaMFlfCVPGV87Wp"
+
+#~ msgid "price_1UIAW8CNOpaMFlfCKONEzJvi"
+#~ msgstr "price_1UIAW8CNOpaMFlfCKONEzJvi"
+
+#~ msgid "price_1UIAWFCNOpaMFlfCxp2lOYd1"
+#~ msgstr "price_1UIAWFCNOpaMFlfCxp2lOYd1"
 
 #~ msgid "DONACIÓN PUNTUAL"
 #~ msgstr "DON PONCTUEL"
