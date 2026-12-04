@@ -1,0 +1,8 @@
+nscristiandad.es {
+	reverse_proxy https://origin.nscristiandad.es {
+		header_up Host origin.nscristiandad.es
+		transport http {
+			tls_server_name origin.nscristiandad.es
+		}
+	}
+}

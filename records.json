@@ -1,0 +1,416 @@
+[
+  {
+    "id": "c581767d6b3db4fcd431b715de11f0ac",
+    "name": "52kkkazrysacagzjpvums43l2wdtccdt._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "52kkkazrysacagzjpvums43l2wdtccdt.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:14:43.242691Z",
+    "modified_on": "2026-12-01T16:14:43.242691Z"
+  },
+  {
+    "id": "c9f4a6a9c40ea3b064a471f3150eb3cc",
+    "name": "7uveydwxgihm63d627cygukz5xtsdhin._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "7uveydwxgihm63d627cygukz5xtsdhin.dkim.eu-south-2.amazonses.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:30:08.141635Z",
+    "modified_on": "2026-11-29T17:31:59.80865Z"
+  },
+  {
+    "id": "b00457c01448eaddbb9474cc2080d730",
+    "name": "bounce.nscristiandad.es",
+    "type": "CNAME",
+    "content": "custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:13:46.994236Z",
+    "modified_on": "2026-12-01T16:14:52.468772Z"
+  },
+  {
+    "id": "1916621c4d3800b7e3755f1734f73911",
+    "name": "r4kwvspiyxjt5gm7uvae2jmb6ecvrnyl._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "r4kwvspiyxjt5gm7uvae2jmb6ecvrnyl.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:14:23.214271Z",
+    "modified_on": "2026-12-01T16:14:23.214271Z"
+  },
+  {
+    "id": "f008b81ab07e9b0e822e7da78e460c97",
+    "name": "se3dzc7n7vrtlyjfpzxac3scsl2ztljn._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "se3dzc7n7vrtlyjfpzxac3scsl2ztljn.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:14:05.979611Z",
+    "modified_on": "2026-12-01T16:14:05.979611Z"
+  },
+  {
+    "id": "cf18b8f4504a061c325a075de584442d",
+    "name": "u44hgwmwwr2furfeekgthwjw4idoetwc._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "u44hgwmwwr2furfeekgthwjw4idoetwc.dkim.eu-south-2.amazonses.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:30:24.042194Z",
+    "modified_on": "2026-11-29T17:31:55.294195Z"
+  },
+  {
+    "id": "4b6564d3027fc0dc9949cc25cdca512d",
+    "name": "vph3u7k7pq5wo5hf6f5kqx2qmsrxfwyh._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "vph3u7k7pq5wo5hf6f5kqx2qmsrxfwyh.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:15:25.044985Z",
+    "modified_on": "2026-12-01T16:15:25.044985Z"
+  },
+  {
+    "id": "03cd15729f3e624e17246883eb866a06",
+    "name": "xuvcuhqfop5yo3po66ijhcp4qxjresqr._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "xuvcuhqfop5yo3po66ijhcp4qxjresqr.dkim.eu-south-2.amazonses.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:30:37.277714Z",
+    "modified_on": "2026-11-29T17:30:37.277714Z"
+  },
+  {
+    "id": "fd314a6a3b033917ea97ab375ca71bb2",
+    "name": "y4simo45vo3gubv4nja5fl7cl7e2jpey._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "y4simo45vo3gubv4nja5fl7cl7e2jpey.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:15:11.364771Z",
+    "modified_on": "2026-12-01T16:15:11.364771Z"
+  },
+  {
+    "id": "14983973cf7f708f95dcf9dc7c60bf63",
+    "name": "zhkhrwkmeeil4j6bgpze4awyhmcezhcs._domainkey.nscristiandad.es",
+    "type": "CNAME",
+    "content": "zhkhrwkmeeil4j6bgpze4awyhmcezhcs.dkim.custom-email-domain.stripe.com",
+    "proxiable": true,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:15:36.354396Z",
+    "modified_on": "2026-12-01T16:15:36.354396Z"
+  },
+  {
+    "id": "3641693b918b19e25fdda784494ce9e2",
+    "name": "admin.nscristiandad.es",
+    "type": "MX",
+    "content": "feedback-smtp.eu-south-2.amazonses.com",
+    "priority": 10,
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T21:34:00.15923Z",
+    "modified_on": "2026-11-29T21:34:00.15923Z"
+  },
+  {
+    "id": "059152f9acbf636c2ac0735a41bd83dd",
+    "name": "nscristiandad.es",
+    "type": "MX",
+    "content": "route3.mx.cloudflare.net",
+    "priority": 68,
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "email_routing": true,
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T18:51:30.82834Z",
+    "modified_on": "2026-11-29T18:51:30.82834Z"
+  },
+  {
+    "id": "caccd2856d9654538c84024c735932df",
+    "name": "nscristiandad.es",
+    "type": "MX",
+    "content": "route2.mx.cloudflare.net",
+    "priority": 53,
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "email_routing": true,
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T18:51:30.821663Z",
+    "modified_on": "2026-11-29T18:51:30.821663Z"
+  },
+  {
+    "id": "31dff4085f58fdb2da66a0c4dfc1cfd7",
+    "name": "nscristiandad.es",
+    "type": "MX",
+    "content": "route1.mx.cloudflare.net",
+    "priority": 19,
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "email_routing": true,
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T18:51:30.813503Z",
+    "modified_on": "2026-11-29T18:51:30.813503Z"
+  },
+  {
+    "id": "eaf404ba21226166dadeaa3852a04a74",
+    "name": "cf2024-1._domainkey.nscristiandad.es",
+    "type": "TXT",
+    "content": "\"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k\" \"m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "email_routing": true,
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T18:51:30.844063Z",
+    "modified_on": "2026-11-29T18:51:30.844063Z"
+  },
+  {
+    "id": "6b85326231f3937b70cdff60d7ecd687",
+    "name": "_dmarc.nscristiandad.es",
+    "type": "TXT",
+    "content": "\"v=DMARC1; p=none;\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:29:28.442049Z",
+    "modified_on": "2026-11-29T17:29:28.442049Z"
+  },
+  {
+    "id": "59079306acddff3f805e711aaf360514",
+    "name": "nscristiandad.es",
+    "type": "TXT",
+    "content": "\"v=spf1 include:amazonses.com ~all\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T18:51:30.837582Z",
+    "modified_on": "2026-12-02T18:48:09.427964Z"
+  },
+  {
+    "id": "d8f248fd48016a0855aa2b531bf85d61",
+    "name": "nscristiandad.es",
+    "type": "TXT",
+    "content": "\"stripe-verification=80a9fb3772f7ce3ec3ad4176a08e57fa3245adb14ff3c9862563054c3966b647\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T16:13:05.912499Z",
+    "modified_on": "2026-12-01T16:13:05.912499Z"
+  },
+  {
+    "id": "2f7579fc3c3e87ba114ef8f70e3cb4bd",
+    "name": "app.nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "aa932339cd33fdd9a419201d7789009b360efb21",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-30T15:10:28.554801Z",
+    "modified_on": "2026-11-30T15:10:28.554801Z"
+  },
+  {
+    "id": "b47822bf36dd176e66a8475f1517e32e",
+    "name": "nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "64116451f46e37da9efb7d3a4f01dfd120a13f2e",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:17:24.673049Z",
+    "modified_on": "2026-11-29T17:17:24.673049Z"
+  },
+  {
+    "id": "6e5ff1bf758304312367f3e2020dafe5",
+    "name": "origen-app.nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "ef4765e427ca0b7c31ea0c314e796ef341f0f2e9",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-03T16:56:56.504777Z",
+    "modified_on": "2026-12-03T16:56:56.504777Z"
+  },
+  {
+    "id": "593519c6d158eee8d748ea56ca13c9fe",
+    "name": "origin.nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "3c9df8fd25db721835bdf3a5e7fbb5888593bc91",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-04T16:11:39.01823Z",
+    "modified_on": "2026-12-04T16:11:39.01823Z"
+  },
+  {
+    "id": "e2eb7387a23b85ae70bb598b50f956ec",
+    "name": "tienda.nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "06a1c8f006f960fc82f5637777e02c073b7a657c",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-11-29T17:25:56.382348Z",
+    "modified_on": "2026-11-29T17:25:56.382348Z"
+  },
+  {
+    "id": "94f7764e53cc1c4d71565a504cf46cd9",
+    "name": "www.nscristiandad.es",
+    "type": "AAAA",
+    "content": "100::",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {
+      "origin_worker_id": "6c325c2402b5e81cf132eab32bebd4e9924cbf4f",
+      "read_only": true
+    },
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-12-01T15:32:06.148543Z",
+    "modified_on": "2026-12-01T15:32:06.148543Z"
+  }
+]
