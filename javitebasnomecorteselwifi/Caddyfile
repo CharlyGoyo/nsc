@@ -1,4 +1,4 @@
-nscristiandad.es {
+www.nscristiandad.es, nscristiandad.es {
 	reverse_proxy https://origin.nscristiandad.es {
 		header_up Host origin.nscristiandad.es
 		transport http {

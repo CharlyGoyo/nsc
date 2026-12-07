@@ -1,4 +1,4 @@
-export async function onRequestPost({request, env}) {
+export async function onRequestPost(request, env, ctx) {
 	const url = new URL(request.url).origin;
 	const formData = await request.formData();
 

@@ -3,7 +3,7 @@ const NIVELES = new Set(["poca", "media", "alta", "profesional", "nose"]);
 const VOCES = new Set(["soprano", "alto", "tenor", "bajo", "nose"]);
 const CORO = new Set(["si", "no"]);
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(request, env, ctx) {
 	const url = new URL(request.url).origin;
 	const formData = await request.formData().catch(() => null);
 	console.log("uh, llegó un formulario de musicasacra. Vamos a validarlo.");
@@ -32,7 +32,6 @@ export async function onRequestPost({ request, env }) {
 	if (!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
 		return new Response(JSON.stringify({ error: "Por favor, introduce un correo válido." }), { status: 400 });
 	}
-	console.log(donacion)
 	if (!Number.isFinite(donacion) || donacion < 0) {
 		return new Response(JSON.stringify({ error: "La donación mínima es de 0 €." }), { status: 400 });
 	}
@@ -66,7 +65,7 @@ export async function onRequestPost({ request, env }) {
 			expires_at:											String(expiresAt),
 			'adaptive_pricing[enabled]':						true,
 			"metadata[inscrito_id]": 							String(inscritoId),
-			"metadata[tipo]": 									"retiros",
+			"metadata[tipo]": 									"musicasacra",
 			"line_items[0][quantity]":							1,
 			"line_items[0][price_data][currency]":				"eur",
 			"line_items[0][price_data][unit_amount]":			String(unitAmount),

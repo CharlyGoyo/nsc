@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		msg.style.display = 'flex';
 		msg.textContent = 'El formulario se ha subido correctamente.';
 		window.scrollTo({
-			top: document.documentElement.scrollheight,
+			top: document.documentElement.scrollHeight,
 			behavior: 'smooth' 
 		});
 		form.reset();
