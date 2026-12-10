@@ -58,7 +58,6 @@ export async function onRequestPost(request, env, ctx) {
 			"line_items[0][price_data][currency]":					"eur",
 			"line_items[0][price_data][unit_amount]":				String(unitAmount),
 			"line_items[0][price_data][product_data][name]":		"Retiro de Adviento",
-			"line_items[0][price_data][product_data][description]":	"Este importe, pensado para que el encuentro sea accesible a todos, no llega a cubrir todos los gastos. ¡Ayúdanos con una donación!"
 		});
 
 		const stripe_res = await fetch('https://api.stripe.com/v1/checkout/sessions', {

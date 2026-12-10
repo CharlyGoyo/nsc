@@ -1,0 +1,1 @@
+10 0 * * * cd /home/opc/ && ./scrapefutbol.sh | xargs -I{} at {} -f proxyup.sh

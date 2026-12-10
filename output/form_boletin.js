@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	window.onTurnstileReady = () => {
 		widgetId = window.turnstile.render(box, {
-			sitekey: '0x4AAAAAAGdInGK5gA8feO1h',
+			sitekey: '0x4AAAAAAGn_1C5yFv2PA-5n',
 			callback: () => form.requestSubmit(),
 		});
 	};

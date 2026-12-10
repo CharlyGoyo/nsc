@@ -10,7 +10,7 @@ echo levantando proxy mi gente
 : "${WORKER_NAME:?Falta WORKER_NAME}"
 
 CADDY_HEALTH_URL="${CADDY_HEALTH_URL:-http://127.0.0.1:80/}"
-WAIT_SECONDS=$((3 * 3600 + 30 * 60))
+WAIT_SECONDS=$((2 * 3600 + 30 * 60))
 CF_API="https://api.cloudflare.com/client/v4"
 TARGET_HOSTS=("$CF_RECORD_NAME" "www.${CF_RECORD_NAME#www.}")
 

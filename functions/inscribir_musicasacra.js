@@ -69,7 +69,7 @@ export async function onRequestPost(request, env, ctx) {
 			"line_items[0][quantity]":							1,
 			"line_items[0][price_data][currency]":				"eur",
 			"line_items[0][price_data][unit_amount]":			String(unitAmount),
-			"line_items[0][price_data][product_data][name]":	"Donación"
+			"line_items[0][price_data][product_data][name]":	"Encuentro Música Sacra"
 		});
 
 		const stripe_res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
