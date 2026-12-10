@@ -11,7 +11,7 @@ while getopts "ach" opt; do
 			;;
 		h)
 			printf "JSON más amigable.
-Por defecto: muestra el contenido de '.[] o .data[]' ->
+Por defecto: muestra el contenido de '.[], .data[] o .[0].results[]' ->
 permite seleccionar clave(s) ->
 devuelve el valor de la(s) clave(s) seleccionada(s).
 
@@ -27,7 +27,7 @@ OPCIONES:
 	esac
 done
 
-sel=$(jq -c '(.data? // .)[]' | fzf --preview 'printf "%s" {} | jq -C .') || exit 0
+sel=$(jq -c '(.data? // .[0].results? // .)[]' | fzf --preview 'printf "%s" {} | jq -C .') || exit 0
 $a && out=$(printf "%s\n" "$sel")
 $a || out=$(printf "%s\n" "$sel" | jq . | fzf --multi | sed -nE 's/^[^:]+:[[:space:]]*"?([^",]+)"?,?$/\1/p')
 
