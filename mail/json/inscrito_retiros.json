@@ -1,0 +1,7 @@
+{
+  "TemplateName": "inscrito_retiros",
+  "TemplateContent": {
+    "Subject": "Inscripción recibida - Retiro de Adviento NSC-España",
+    "Text": "Estimado/a {{nombre}}:\n\nHemos recibido su inscripción para el Retiro de Adviento de Nuestra Señora de la Cristiandad - España que tendrá lugar del 11 al 13 de diciembre. \nSi todavía no ha realizado el pago del retiro a la casa de ejercicios, debe hacerlo lo antes posible mediante transferencia, así como el check-in online.\n\nIBAN: ES69 2100 1650 6602 0038 6605\nTitular:  PROVINCIA ESPAÑA CONGREGACION RELIGIOSAS SAGRADO CORAZON DE JESUS\nConcepto: Retiro NSC-España\nCantidad: 120 €\n\nCheck-in: https://checkin.datahotel.net/casasantamariadehuerta.es/RegistroReserva/5f5c585b-851e-474f-97d8-ca18eed7aa70\n\nUnos días previos al Retiro recibirá un correo con información práctica.\n\nReciba un cordial saludo en Cristo,\nAsoc. Nuestra Señora de la Cristiandad - España`,\n"
+  }
+}
