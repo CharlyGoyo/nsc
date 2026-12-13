@@ -12,7 +12,14 @@ echo levantando proxy mi gente
 CADDY_HEALTH_URL="${CADDY_HEALTH_URL:-http://127.0.0.1:80/}"
 WAIT_SECONDS=$((2 * 3600 + 30 * 60))
 CF_API="https://api.cloudflare.com/client/v4"
-TARGET_HOSTS=("$CF_RECORD_NAME" "www.${CF_RECORD_NAME#www.}")
+BASE_DOMAIN="${CF_RECORD_NAME#www.}"
+TIENDA_WORKER_NAME="${TIENDA_WORKER_NAME:-$WORKER_NAME}"
+
+TARGETS=(
+	"${BASE_DOMAIN}:${WORKER_NAME}"
+	"www.${BASE_DOMAIN}:${WORKER_NAME}"
+	"tienda.${BASE_DOMAIN}:${TIENDA_WORKER_NAME}"
+)
 
 cf_req() {
 	local method="$1" path="$2"
@@ -36,17 +43,18 @@ find_custom_domain_id() {
 }
 
 revert_dns() {
-	local host a_id
-	for host in "${TARGET_HOSTS[@]}"; do
+	local entry host worker a_id
+	for entry in "${TARGETS[@]}"; do
+		host="${entry%%:*}"
+		worker="${entry##*:}"
 		a_id=$(find_a_record_id "$host")
 		if [ -n "$a_id" ]; then
 			cf_req DELETE "/zones/${CF_ZONE_ID}/dns_records/${a_id}" >/dev/null || true
 		fi
 		cf_req PUT "/accounts/${CF_ACCOUNT_ID}/workers/domains" \
-			--data "$(printf '{"hostname":"%s","service":"%s","environment":"production","zone_id":"%s"}' "$host" "$WORKER_NAME" "$CF_ZONE_ID")" >/dev/null || true
+			--data "$(printf '{"hostname":"%s","service":"%s","environment":"production","zone_id":"%s"}' "$host" "$worker" "$CF_ZONE_ID")" >/dev/null || true
 	done
 }
-
 trap revert_dns EXIT
 
 if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files caddy.service >/dev/null 2>&1; then
@@ -65,7 +73,9 @@ done
 
 curl -fsS -m 5 "$CADDY_HEALTH_URL" >/dev/null 2>&1
 
-for host in "${TARGET_HOSTS[@]}"; do
+for entry in "${TARGETS[@]}"; do
+	host="${entry%%:*}"
+
 	dom_id=$(find_custom_domain_id "$host")
 	if [ -n "$dom_id" ]; then
 		cf_req DELETE "/accounts/${CF_ACCOUNT_ID}/workers/domains/${dom_id}" >/dev/null
@@ -79,5 +89,8 @@ for host in "${TARGET_HOSTS[@]}"; do
 	cf_req POST "/zones/${CF_ZONE_ID}/dns_records" \
 		--data "$(printf '{"type":"A","name":"%s","content":"%s","proxied":false,"ttl":60}' "$host" "$ORACLE_IP")" >/dev/null
 done
+
+sleep 2
+sudo systemctl reload caddy 2>/dev/null || true
 
 sleep "$WAIT_SECONDS"

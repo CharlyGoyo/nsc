@@ -1,25 +1,25 @@
 #!/bin/bash
 a=false
-c=false
-while getopts "ach" opt; do
+d=false
+while getopts "adh" opt; do
 	case "$opt" in 
 		a)
 			a=true
 			;;
-		c)
-			c=true
+		d)
+			d=true
 			;;
 		h)
 			printf "JSON más amigable.
 Por defecto: muestra el contenido de '.[], .data[] o .[0].results[]' ->
 permite seleccionar clave(s) ->
-devuelve el valor de la(s) clave(s) seleccionada(s).
+copia el valor de la(s) clave(s) seleccionada(s) al portapapeles.
 
 USO: njq [flags] < input
 
 OPCIONES:
 \t-a: Devuelve el objeto entero en lugar de un valor.
-\t-c: Copia el resultado al portapapeles.
+\t-d: Devuelve en resultado en vez de copiarlo.
 \t-h: Muestra este mensaje.
 "
 			exit
@@ -31,5 +31,5 @@ sel=$(jq -c '(.data? // .[0].results? // .)[]' | fzf --multi --preview 'printf "
 $a && out=$(printf "%s\n" "$sel") 
 $a || out=$(printf "%s\n" "$sel" | jq . | fzf --tac --multi | sed -nE 's/^[^:]+:[[:space:]]*(.*)/\1/p' | sed 's/,$//' | jq -r .) 
 
-$c && echo "$out" | xclip -selection clipboard
-$c || echo "$out" 
+$d || echo "$out" | xclip -selection clipboard
+$d && echo "$out" 

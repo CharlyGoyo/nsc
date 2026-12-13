@@ -6,3 +6,21 @@ www.nscristiandad.es, nscristiandad.es {
 		}
 	}
 }
+
+tienda.nscristiandad.es {
+	reverse_proxy https://origin-tienda.nscristiandad.es {
+		header_up Host origin-tienda.nscristiandad.es
+		transport http {
+			tls_server_name origin-tienda.nscristiandad.es
+		}
+	}
+}
+
+app.nscristiandad.es {
+	reverse_proxy https://origen-app.nscristiandad.es {
+		header_up Host origen-app.nscristiandad.es
+		transport http {
+			tls_server_name origen-app.nscristiandad.es
+		}
+	}
+}
