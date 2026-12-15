@@ -6,12 +6,12 @@ const TABLAS = {
 	musicasacra: "inscritos_musicasacra",
 };
 
-const SENDER = {
-	retiros: env.RETIROS_SENDER_MAIL,
-	musicasacra: env.MUSICASACRA_SENDER_MAIL
-}
-
 export async function onRequestPost(request, env, ctx) {
+	const SENDER = {
+		retiros: env.RETIROS_SENDER_MAIL,
+		musicasacra: env.MUSICASACRA_SENDER_MAIL
+	}
+
 	const stripe = new Stripe(env.STRIPE_API_KEY);
 	let evento;
 

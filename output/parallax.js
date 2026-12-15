@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		parallax_sections.forEach((section) => {
 			let rect = section.getBoundingClientRect();
-
 			let p = (rect.top + rect.height) / (window.innerHeight + rect.height);
 
 			// normaliza a [-0.5, 0.5]
