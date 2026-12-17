@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
+# vibecodeada gorda
 set -euo pipefail
-echo levantando proxy mi gente
+echo levantando proxy...
+. .env
 
 : "${ORACLE_IP:?Falta ORACLE_IP}"
 : "${CF_API_TOKEN:?Falta CF_API_TOKEN}"
@@ -14,7 +16,9 @@ WAIT_SECONDS=$((2 * 3600 + 30 * 60))
 CF_API="https://api.cloudflare.com/client/v4"
 BASE_DOMAIN="${CF_RECORD_NAME}"
 TIENDA_WORKER_NAME="${TIENDA_WORKER_NAME:-$WORKER_NAME}"
-TIENDA_WORKER_NAME="${APP_WORKER_NAME:-$WORKER_NAME}"
+APP_WORKER_NAME="${APP_WORKER_NAME:-$WORKER_NAME}"
+
+echo estará activo $WAIT_SECONDS segundos...
 
 TARGETS=(
 	"${BASE_DOMAIN}:${WORKER_NAME}"
@@ -45,9 +49,11 @@ find_custom_domain_id() {
 }
 
 revert_dns() {
+	echo \ndesconectando proxy inverso...
 	local entry host worker a_id
 	for entry in "${TARGETS[@]}"; do
 		host="${entry%%:*}"
+		echo revirtiendo registro dns para $host...
 		worker="${entry##*:}"
 		a_id=$(find_a_record_id "$host")
 		if [ -n "$a_id" ]; then
@@ -77,6 +83,7 @@ curl -fsS -m 5 "$CADDY_HEALTH_URL" >/dev/null 2>&1
 
 for entry in "${TARGETS[@]}"; do
 	host="${entry%%:*}"
+	echo cambiando registro dns para $host...
 
 	dom_id=$(find_custom_domain_id "$host")
 	if [ -n "$dom_id" ]; then
@@ -93,6 +100,8 @@ for entry in "${TARGETS[@]}"; do
 done
 
 sleep 2
+echo recargando caddy...
 sudo systemctl reload caddy 2>/dev/null || true
+echo todo en orden
 
 sleep "$WAIT_SECONDS"
