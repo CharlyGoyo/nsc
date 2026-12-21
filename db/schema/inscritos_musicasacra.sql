@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS inscritos_musicasacra (
 	voz TEXT,
 	coro TEXT,
 	intolerancia TEXT,
+	donacion REAL DEFAULT 85,
 	inscrito BOOLEAN DEFAULT FALSE,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );

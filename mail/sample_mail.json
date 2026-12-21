@@ -1,0 +1,14 @@
+{
+    "FromEmailAddress": "Mary Major <mary.major@example.com>",
+    "Destination": {
+        "ToAddresses": [
+            "alejandro.rosalez@example.com", "jimmy.jet@example.com"
+        ]
+    },
+    "Content": {
+        "Template": {
+            "TemplateName": "MyTemplate",
+            "TemplateData": "{ \"name\":\"Alejandro\", \"favoriteanimal\": \"alligator\" }"
+        }
+    }
+}

@@ -1,1 +1,1 @@
-10 0 * * * cd /home/opc/ && ./scrapefutbol.sh | xargs -I{} at {} -f proxyup.sh
+10 0 * * * cd /home/opc/ && ./scrapefutbol.sh | xargs -I{} sh -c 'echo "bash /home/opc/proxyup.sh >> /tmp/proxyup.log 2>&1" | at "$1"' _ {}

@@ -6,7 +6,13 @@
 			"TopicName": "Boletin",
 			"DisplayName": "Boletin Laudate",
 			"Description": "Boletin mensual «Laudate» de Nuestra Señora de la Cristiandad - España",
-			"DefaultSubscriptionStatus": "OPT_IN"
+			"DefaultSubscriptionStatus": "OPT_OUT"
+		},
+		{
+			"TopicName": "prueba",
+			"DisplayName": "prueba",
+			"Description": "para pruebas",
+			"DefaultSubscriptionStatus": "OPT_OUT"
 		}
 	]
 }
