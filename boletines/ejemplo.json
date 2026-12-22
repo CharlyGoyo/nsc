@@ -1,0 +1,34 @@
+{
+  "numero": 0,
+  "mes": "Mes",
+  "anio": 2000,
+  "carpeta_r2": "AAAA/MM",
+  "pdf": "BoletinN.pdf",
+  "portada": "BoletinN.png",
+  "asunto": "Boletín Laudate n.º N - Mes AAAA",
+  "editorial": "editorial.md",
+  "editorial_autor": "Nombre Apellido",
+  "editorial_cargo": "Cargo",
+  "articulos": [
+    {
+      "slug": "titulo-del-primer-articulo",
+      "titulo": "Título del primer artículo",
+      "autor": "Nombre del autor",
+      "cuerpo": "articulo-1.md",
+      "imagen": "articulo-1.jpg",
+      "pie_imagen": "Pie de imagen del primer artículo.",
+      "imagen_correo": "articulo-1-correo.jpg",
+      "seccion": "ninguna"
+    },
+    {
+      "slug": "titulo-del-segundo-articulo",
+      "titulo": "Título del segundo artículo",
+      "autor": "Nombre del autor",
+      "cuerpo": "articulo-2.md",
+      "imagen": "articulo-2.jpg",
+      "pie_imagen": "Pie de imagen del segundo artículo.",
+      "imagen_correo": "articulo-2-correo.jpg",
+      "seccion": "ninguna"
+    }
+  ]
+}
