@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# NB. Este .sh es falso bash, porque es python disfrazado. Para que siga la lógica del resto, hace falta cambiar las plantillas de los otros articulos.
+
 while getopts "h" opt; do
 	case "$opt" in
 		h)
