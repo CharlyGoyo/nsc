@@ -22,7 +22,7 @@ export async function onRequestPost(request, env, ctx) {
 			request.headers.get("stripe-signature"),
 			env.STRIPE_WEBHOOK_SECRET
 		);
-		console.log("es webhook");
+		console.log(`es webhook: ${evento.type}`);
 	} catch (err) {
 		console.log("no es webhook");
 		return new Response(`Webhook Error: ${err.message}`, { status: 400 });
