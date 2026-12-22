@@ -3,7 +3,7 @@
 while getopts "h" opt; do
 	case "$opt" in
 		h)
-			printf "Genera pages/articulos/<slug>.html y .cfg a partir de un manifest.json.
+			printf "Genera los artículos y la ficha del número a partir de un manifest.json.
 
 USO: utils/scripts/generar-articulos-boletin.sh MANIFEST
 
@@ -28,7 +28,7 @@ if [[ ! -f "$manifest" ]]; then
 	exit 1
 fi
 
-if [[ ! -d pages/articulos ]]; then
+if [[ ! -d pages/articulos || ! -d pages/boletines ]]; then
 	printf "Ejecuta este script desde la raíz de nsc/.\n" >&2
 	exit 1
 fi
@@ -38,6 +38,9 @@ manifest="$(realpath "$manifest")"
 base="$(dirname "$manifest")"
 plantilla_html="$raiz/boletines/plantillas/articulo.html"
 plantilla_cfg="$raiz/boletines/plantillas/articulo.cfg"
+plantilla_ficha_html="$raiz/boletines/plantillas/ficha.html"
+plantilla_ficha_cfg="$raiz/boletines/plantillas/ficha.cfg"
+plantilla_ficha_articulo="$raiz/boletines/plantillas/ficha-articulo.html"
 
 for cmd in jq pandoc python3; do
 	if ! command -v "$cmd" >/dev/null; then
@@ -46,7 +49,7 @@ for cmd in jq pandoc python3; do
 	fi
 done
 
-if [[ ! -f "$plantilla_html" || ! -f "$plantilla_cfg" ]]; then
+if [[ ! -f "$plantilla_html" || ! -f "$plantilla_cfg" || ! -f "$plantilla_ficha_html" || ! -f "$plantilla_ficha_cfg" || ! -f "$plantilla_ficha_articulo" ]]; then
 	printf "Faltan las plantillas en boletines/plantillas/.\n" >&2
 	exit 1
 fi
@@ -71,7 +74,27 @@ mes="$(jq -r '.mes' "$manifest")"
 anio="$(jq -r '.anio' "$manifest")"
 carpeta_r2="$(jq -r '.carpeta_r2' "$manifest")"
 pdf="$(jq -r '.pdf' "$manifest")"
+portada="$(jq -r '.portada' "$manifest")"
 mes_publicado="$(printf '%s' "$mes" | tr '[:lower:]' '[:upper:]')"
+destino_ficha_html="pages/boletines/1/laudate-${numero}.html"
+destino_ficha_cfg="pages/boletines/1/laudate-${numero}.cfg"
+
+if [[ ! -f "$base/$pdf" ]]; then
+	printf "No existe el PDF: %s\n" "$base/$pdf" >&2
+	exit 1
+fi
+if [[ ! -f "$base/$portada" ]]; then
+	printf "No existe la portada: %s\n" "$base/$portada" >&2
+	exit 1
+fi
+if [[ -f "$destino_ficha_html" || -f "$destino_ficha_cfg" ]]; then
+	printf "Ya existe la ficha laudate-%s.\n" "$numero" >&2
+	exit 1
+fi
+if compgen -G "pages/boletines/*/laudate-${numero}.cfg" >/dev/null; then
+	printf "Ya existe la ficha laudate-%s.\n" "$numero" >&2
+	exit 1
+fi
 
 for i in "${!slugs[@]}"; do
 	slug="${slugs[$i]}"
@@ -155,3 +178,50 @@ PY
 
 	printf "[+] %s\n" "$destino_html"
 done
+
+mkdir -p pages/boletines/1
+
+MANIFEST="$manifest" \
+PLANTILLA_FICHA="$plantilla_ficha_html" \
+PLANTILLA_ARTICULO="$plantilla_ficha_articulo" \
+DESTINO="$destino_ficha_html" \
+python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+
+manifest = json.loads(Path(os.environ["MANIFEST"]).read_text(encoding="utf-8"))
+plantilla_articulo = Path(os.environ["PLANTILLA_ARTICULO"]).read_text(encoding="utf-8")
+bloques = []
+for articulo in manifest["articulos"]:
+    bloque = plantilla_articulo
+    for clave in ("slug", "titulo", "autor"):
+        bloque = bloque.replace("{{" + clave + "}}", str(articulo[clave]))
+    bloques.append(bloque.rstrip("\n"))
+
+texto = Path(os.environ["PLANTILLA_FICHA"]).read_text(encoding="utf-8")
+valores = {
+    "carpeta_r2": manifest["carpeta_r2"],
+    "pdf": manifest["pdf"],
+    "portada": manifest["portada"],
+    "numero": manifest["numero"],
+    "mes": manifest["mes"],
+    "anio": manifest["anio"],
+    "articulos": "\n".join(bloques),
+}
+for clave, valor in valores.items():
+    texto = texto.replace("{{" + clave + "}}", str(valor))
+Path(os.environ["DESTINO"]).write_text(texto, encoding="utf-8")
+PY
+
+PLANTILLA="$plantilla_ficha_cfg" DESTINO="$destino_ficha_cfg" numero="$numero" \
+python3 - <<'PY'
+import os
+from pathlib import Path
+
+texto = Path(os.environ["PLANTILLA"]).read_text(encoding="utf-8")
+texto = texto.replace("{{numero}}", os.environ["numero"])
+Path(os.environ["DESTINO"]).write_text(texto, encoding="utf-8")
+PY
+
+printf "[+] %s\n" "$destino_ficha_html"
