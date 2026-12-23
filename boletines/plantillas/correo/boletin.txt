@@ -1,0 +1,21 @@
+Ver en navegador: https://nscristiandad.es/pages-content/uploads/{{carpeta_r2}}/{{pdf}}
+
+{{asunto}}
+===================================
+
+{{editorial}}
+
+{{editorial_autor}}
+{{editorial_cargo}}
+
+{{articulos}}
+
+DESCARGA EL BOLETÍN COMPLETO: https://nscristiandad.es/pages-content/uploads/{{carpeta_r2}}/{{pdf}}
+
+---
+Nuestra Señora de la Cristiandad - España | C/ Monasterio de Irache 66, 1 Izq | 31011 Pamplona
+Teléfono 744 401 760 | boletin@nscristiandad.es | https://nscristiandad.es
+Usted ha recibido este email porque está suscrito al boletín mensual Laudate de Nuestra Señora de la Cristiandad - España
+
+Política de privacidad: https://nscristiandad.es/politica-de-privacidad/
+Cancelar suscripción: {{amazonSESUnsubscribeUrl}}

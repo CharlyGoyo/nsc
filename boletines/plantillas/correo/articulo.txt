@@ -1,0 +1,4 @@
+{{titulo}}
+-----------------------------------
+{{autor}}
+LEER AHORA: https://nscristiandad.es/articulos/{{slug}}/
