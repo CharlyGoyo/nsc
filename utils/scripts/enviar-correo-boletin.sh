@@ -4,7 +4,7 @@ set -u
 
 para="victorasenor@gmail.com"
 desde="${BOLETIN_SENDER_MAIL:-Boletín Laudate <boletin@nscristiandad.es>}"
-region="${AWS_REGION:-eu-north-1}"
+region="${AWS_REGION:-eu-south-2}"
 lista="nsc"
 topic=""
 produccion=false
@@ -24,7 +24,7 @@ con prefijo \"[PRUEBA] \" en el asunto.
 OPCIONES:
 	--para EMAIL       Destinatario en modo prueba (por defecto: victorasenor@gmail.com).
 	--desde EMAIL      Dirección remitente (por defecto: \$BOLETIN_SENDER_MAIL o Boletín Laudate <boletin@nscristiandad.es>).
-	--region REGION    Región AWS (por defecto: \$AWS_REGION o eu-north-1).
+	--region REGION    Región AWS (por defecto: \$AWS_REGION o eu-south-2).
 	--lista NOMBRE     Lista de contactos SES (por defecto: nsc).
 	--topic NOMBRE     Topic SES (por defecto: prueba en modo prueba; Boletin en --produccion).
 	--produccion       Envía a todos los contactos OPT_IN del topic (exige confirmación).
