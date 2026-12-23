@@ -229,6 +229,7 @@ for i, art in enumerate(manifest["articulos"]):
 html_out = render(
     plantilla_html,
     {
+        "numero": numero,
         "asunto": html.escape(asunto, quote=False),
         "carpeta_r2": carpeta_r2,
         "pdf": pdf_quoted,
@@ -242,6 +243,7 @@ html_out = render(
 txt_out = render(
     plantilla_txt,
     {
+        "numero": numero,
         "asunto": asunto,
         "carpeta_r2": carpeta_r2,
         "pdf": pdf_quoted,

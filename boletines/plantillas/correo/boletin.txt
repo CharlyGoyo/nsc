@@ -1,4 +1,4 @@
-Ver en navegador: https://nscristiandad.es/pages-content/uploads/{{carpeta_r2}}/{{pdf}}
+Ver en navegador: https://nscristiandad.es/laudate-{{numero}}/
 
 {{asunto}}
 ===================================
